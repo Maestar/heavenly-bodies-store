@@ -2,12 +2,12 @@
 
 ### Phase 1: Skeleton
 
-- [ ] Get NearlyFreeSpeech going
-- [ ] plan out major needed components
-- [ ] plan our visuals
-- [ ] decide how free stuff works
-- [ ] figure out global and component based styles
-- [ ] sort out a email box
+- [x] Get NearlyFreeSpeech going
+- [x] plan out major needed components
+- [x] plan our visuals
+- [x] decide how free stuff works
+- [x] figure out global and component based styles
+- [x] sort out a email box -> porkbun
 
 ### Phase 2: Refactor Pass
 
@@ -16,8 +16,8 @@
 - [ ] get generalized layout functional w/ basic ass css
 - [ ] mobile functionality needs to work here
 - [ ] swap from dev store to real store in shopify
-- [ ] make sure we are hosted on NearlyFreeSpeech by this point
-- [ ] Make sure deployment is repeatable and smooth.
+- [x] make sure we are hosted on NearlyFreeSpeech by this point
+- [x] Make sure deployment is repeatable and smooth.
 
 ### Phase 3: Pretty Pass
 
