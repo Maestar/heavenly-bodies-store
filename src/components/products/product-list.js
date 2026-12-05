@@ -1,11 +1,13 @@
 import { LitElement, html } from "https://cdn.jsdelivr.net/gh/lit/dist@3/core/lit-core.min.js";
 import { getProducts } from "../../services/shopify.js";
+import "./product-card.js";
 
-class ProductList extends LitElement {
+export class ProductList extends LitElement {
     static properties = {
         products: { state: true },
         loading: { state: true },
-        error: { state: true }
+        error: { state: true },
+        cartBusy: { type: Boolean }
     };
 
     constructor() {
@@ -32,7 +34,7 @@ class ProductList extends LitElement {
     }
 
     render() {
-        return html` ${this.loading ? html`<p>Loading Products...</p>` : ""} ${this.error ? html`<p>${this.error}</p>` : ""} ${this.products.map((product) => html`<product-card .product=${product}></product-card>`)}`;
+        return html` ${this.loading ? html`<p>Loading Products...</p>` : ""} ${this.error ? html`<p>${this.error}</p>` : ""} ${this.products.map((product) => html`<product-card .cartBusy=${this.cartBusy} .product=${product}></product-card>`)}`;
     }
 }
 

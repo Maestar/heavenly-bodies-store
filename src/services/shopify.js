@@ -35,13 +35,7 @@ export async function getProducts() {
                         url
                         altText
                     }
-                    priceRange {
-                        minVariantPrice {
-                            amount
-                            currencyCode
-                        }
-                    }
-                    variants(first: 10) {
+                    variants(first: 1) {
                         nodes {
                             id
                             title

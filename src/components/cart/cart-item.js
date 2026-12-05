@@ -2,8 +2,23 @@ import { LitElement, html } from "https://cdn.jsdelivr.net/gh/lit/dist@3/core/li
 
 export class CartItem extends LitElement {
     static properties = {
-        itemData: { state: true }
+        itemData: { type: Object },
+        cartBusy: { type: Boolean }
     };
+
+    constructor() {
+        super();
+        this.itemData = null;
+        this.cartBusy = false;
+    }
+
+    handleRemoveItem() {
+        this.dispatchEvent(
+            new CustomEvent("item-action-remove", {
+                detail: { id: this.itemData.id }
+            })
+        );
+    }
 
     render() {
         return html`<div>
@@ -12,7 +27,7 @@ export class CartItem extends LitElement {
                 <h3>${this.itemData.merchandise.title}</h3>
                 <div>
                     <div>Quantity: ${this.itemData.quantity}</div>
-                    <button ?disabled=${this.cartBusy} @click=${() => this.removeFromCart(line.id)}>Remove</button>
+                    <button ?disabled=${this.cartBusy} @click=${() => this.handleRemoveItem()}>Remove</button>
                 </div>
             </div>
         </div>`;

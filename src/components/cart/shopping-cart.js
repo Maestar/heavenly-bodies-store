@@ -1,7 +1,8 @@
 import { LitElement, html } from "https://cdn.jsdelivr.net/gh/lit/dist@3/core/lit-core.min.js";
 import { createCart, addCartLine, getCart, removeCartLine } from "../../services/shopify.js";
+import "./cart-item.js";
 
-class ShoppingCart extends LitElement {
+export class ShoppingCart extends LitElement {
     static properties = {
         products: { state: true },
         loading: { state: true },
@@ -27,6 +28,16 @@ class ShoppingCart extends LitElement {
         this.restoreCart();
     }
 
+    updated(changedProperties) {
+        if (changedProperties.has("cartBusy")) {
+            this.dispatchEvent(
+                new CustomEvent("cart-state", {
+                    detail: { cartBusy: this.cartBusy }
+                })
+            );
+        }
+    }
+
     async addToCart(variantId) {
         this.cartBusy = true;
         this.cartError = "";
@@ -48,12 +59,12 @@ class ShoppingCart extends LitElement {
         }
     }
 
-    async removeFromCart(lineId) {
+    async removeFromCart(event) {
         this.cartBusy = true;
         this.cartError = "";
 
         try {
-            this.cart = await removeCartLine(this.cart.id, lineId);
+            this.cart = await removeCartLine(this.cart.id, event.detail.id);
         } catch (error) {
             console.error(error);
             this.cartError = "Unable to remove this item.";
@@ -91,13 +102,12 @@ class ShoppingCart extends LitElement {
     }
 
     render() {
-        return html`<h1>Welcome to Heavenly Bodies</h1>
-            ${this.cartError ? html`<p>${this.cartError}</p>` : ""} ${this.cartRestoreFailed ? html`<button ?disabled=${this.cartBusy} @click=${() => this.restoreCart()}>Retry loading cart</button>` : ""}
-            ${this.cart
-                ? html`<p>Cart items: ${this.cart.totalQuantity}</p>
-                      <div>${this.cart.lines.nodes.map((line) => html` <cart-item .itemData=${line}></cart-item> `)}</div>
-                      <a href=${this.cart.checkoutUrl}>Checkout</a>`
-                : ""}`;
+        return html` ${this.cartError ? html`<p>${this.cartError}</p>` : ""} ${this.cartRestoreFailed ? html`<button ?disabled=${this.cartBusy} @click=${() => this.restoreCart()}>Retry loading cart</button>` : ""}
+        ${this.cart
+            ? html`<p>Cart items: ${this.cart.totalQuantity}</p>
+                  <div>${this.cart.lines.nodes.map((line) => html` <cart-item .itemData=${line} .cartBusy=${this.cartBusy} @item-action-remove="${this.removeFromCart}"></cart-item> `)}</div>
+                  <a href=${this.cart.checkoutUrl}>Checkout</a>`
+            : ""}`;
     }
 }
 
