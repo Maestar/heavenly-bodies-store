@@ -1,6 +1,13 @@
 import { LitElement, html } from "https://cdn.jsdelivr.net/gh/lit/dist@3/core/lit-core.min.js";
 import "./components/products/product-list.js";
 import "./components/cart/shopping-cart.js";
+import "./components/header/site-header.js";
+import "./pages/about-page.js";
+import "./pages/blog-page.js";
+import "./pages/faq-page.js";
+import "./pages/home-page.js";
+import "./pages/shop-page.js";
+import "./pages/zines-page.js";
 
 class StoreApp extends LitElement {
     static properties = {
@@ -26,9 +33,15 @@ class StoreApp extends LitElement {
     }
 
     render() {
-        return html`<h1>Welcome to Heavenly Bodies</h1>
+        return html` <site-header></site-header>
+            <home-page></home-page>
+            <blog-page></blog-page>
+            <shop-page></shop-page>
+            <zines-page></zines-page>
+            <faq-page></faq-page>
+            <about-page></about-page>
             <shopping-cart @cart-state=${this.handleCartStateChange}></shopping-cart>
-            <product-list .cartBusy=${this.cartBusy} @product-action-add=${this.passToCart}></product-list>`;
+            <site-footer></site-footer>`;
     }
 }
 

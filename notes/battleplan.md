@@ -11,7 +11,7 @@
 
 ### Phase 2: Refactor Pass
 
-- [ ] Get shop moved to it's own component.
+- [x] Get shop moved to it's own component.
 - [ ] scaffold out all the other components
 - [ ] get generalized layout functional w/ basic ass css
 - [ ] mobile functionality needs to work here
