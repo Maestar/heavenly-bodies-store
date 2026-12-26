@@ -8,19 +8,29 @@ import "./pages/faq-page.js";
 import "./pages/home-page.js";
 import "./pages/shop-page.js";
 import "./pages/zines-page.js";
+import "./pages/not-found-page.js";
 
 class StoreApp extends LitElement {
     static properties = {
-        cartBusy: { type: Boolean }
+        cartBusy: { type: Boolean },
+        currentPage: { type: String }
     };
 
     constructor() {
         super();
         this.cartBusy = true;
+        this.handleBackNavigation = this.handleBackNavigation.bind(this);
     }
 
     connectedCallback() {
         super.connectedCallback();
+        this.currentPage = window.location.pathname;
+        window.addEventListener("popstate", this.handleBackNavigation);
+    }
+
+    disconnectedCallback() {
+        super.disconnectedCallback();
+        window.removeEventListener("popstate", this.handleBackNavigation);
     }
 
     async passToCart(event) {
@@ -32,14 +42,36 @@ class StoreApp extends LitElement {
         this.cartBusy = event.detail.cartBusy;
     }
 
+    handlePageNavigation(event) {
+        this.currentPage = event.detail.page;
+    }
+
+    handleBackNavigation() {
+        this.currentPage = window.location.pathname;
+    }
+
+    displayActivePage() {
+        switch (this.currentPage) {
+            case "/blog":
+                return html`<blog-page></blog-page>`;
+            case "/shop":
+                return html`<shop-page></shop-page>`;
+            case "/zines":
+                return html`<zines-page></zines-page>`;
+            case "/FAQ":
+                return html`<faq-page></faq-page>`;
+            case "/about":
+                return html`<about-page></about-page>`;
+            case "/":
+                return html`<home-page></home-page>`;
+            default:
+                return html`<not-found-page></not-found-page>`;
+        }
+    }
+
     render() {
-        return html` <site-header></site-header>
-            <home-page></home-page>
-            <blog-page></blog-page>
-            <shop-page></shop-page>
-            <zines-page></zines-page>
-            <faq-page></faq-page>
-            <about-page></about-page>
+        return html` <site-header @page-navigation=${this.handlePageNavigation}></site-header>
+            ${this.displayActivePage()}
             <shopping-cart @cart-state=${this.handleCartStateChange}></shopping-cart>
             <site-footer></site-footer>`;
     }
