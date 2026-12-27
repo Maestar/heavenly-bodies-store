@@ -1,6 +1,5 @@
 import { LitElement, html } from "https://cdn.jsdelivr.net/gh/lit/dist@3/core/lit-core.min.js";
-import { addPageHistory } from "../../../services/router.js";
-
+import { requestNavigation } from "../../../services/router.js";
 export class NavItem extends LitElement {
     static properties = {
         link: { type: String },
@@ -12,14 +11,7 @@ export class NavItem extends LitElement {
             return;
         }
         event.preventDefault();
-        addPageHistory(this.link);
-        this.dispatchEvent(
-            new CustomEvent("page-navigation", {
-                detail: { page: this.link },
-                bubbles: true,
-                composed: true
-            })
-        );
+        requestNavigation(this, this.link);
     }
 
     render() {

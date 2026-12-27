@@ -9,28 +9,34 @@ import "./pages/home-page.js";
 import "./pages/shop-page.js";
 import "./pages/zines-page.js";
 import "./pages/not-found-page.js";
+import { router } from "./services/router.js";
 
 class StoreApp extends LitElement {
     static properties = {
         cartBusy: { type: Boolean },
-        currentPage: { type: String }
+        currentRoute: { type: Object }
     };
 
     constructor() {
         super();
         this.cartBusy = true;
-        this.handleBackNavigation = this.handleBackNavigation.bind(this);
+        this.currentRoute = { name: "home", params: {}, query: {} };
+        this.router = new router();
+        this.unsubscribeFromRouter;
     }
 
     connectedCallback() {
         super.connectedCallback();
-        this.currentPage = window.location.pathname;
-        window.addEventListener("popstate", this.handleBackNavigation);
+        this.router.listenForBack();
+        this.unsubscribeFromRouter = this.router.subscribeToRoutes((route) => {
+            this.currentRoute = route;
+        });
     }
 
     disconnectedCallback() {
         super.disconnectedCallback();
-        window.removeEventListener("popstate", this.handleBackNavigation);
+        this.router.listenForBack(false);
+        this.unsubscribeFromRouter();
     }
 
     async passToCart(event) {
@@ -43,26 +49,22 @@ class StoreApp extends LitElement {
     }
 
     handlePageNavigation(event) {
-        this.currentPage = event.detail.page;
-    }
-
-    handleBackNavigation() {
-        this.currentPage = window.location.pathname;
+        this.router.navigate(event.detail.page);
     }
 
     displayActivePage() {
-        switch (this.currentPage) {
-            case "/blog":
+        switch (this.currentRoute.name) {
+            case "blog":
                 return html`<blog-page></blog-page>`;
-            case "/shop":
+            case "shop":
                 return html`<shop-page></shop-page>`;
-            case "/zines":
+            case "zines":
                 return html`<zines-page></zines-page>`;
-            case "/FAQ":
+            case "FAQ":
                 return html`<faq-page></faq-page>`;
-            case "/about":
+            case "about":
                 return html`<about-page></about-page>`;
-            case "/":
+            case "home":
                 return html`<home-page></home-page>`;
             default:
                 return html`<not-found-page></not-found-page>`;
@@ -70,10 +72,12 @@ class StoreApp extends LitElement {
     }
 
     render() {
-        return html` <site-header @page-navigation=${this.handlePageNavigation}></site-header>
+        return html` <div @page-navigation=${this.handlePageNavigation}>
+            <site-header></site-header>
             ${this.displayActivePage()}
             <shopping-cart @cart-state=${this.handleCartStateChange}></shopping-cart>
-            <site-footer></site-footer>`;
+            <site-footer></site-footer>
+        </div>`;
     }
 }
 

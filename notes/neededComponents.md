@@ -12,8 +12,8 @@
 - toastPopup (error/alert/info etc) <- lives in app component
 - messageBanner (error/alert/info etc) <- lives in app component
 - loadingSpinner
-- newsCard
-- newsList (holds and sorts news cards) <- used once
+- blogCard
+- blogList (holds and sorts news cards) <- used once
 
 ## Static Things I Gotta Build Once
 
