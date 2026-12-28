@@ -1,0 +1,16 @@
+@import url("https://fonts.googleapis.com/css?family=Amarante:700|Fredoka:400");
+
+:root {
+    --text: #d6e4ba;
+    --background: #2d2233;
+    --primary: #273f70;
+    --secondary: #c78a21;
+    --accent: #b62909;
+    --headingFont: "Amarante";
+    --bodyFont: "Fredoka";
+}
+
+body {
+    font-family: var(--bodyFont), sans-serif;
+    background-color: var(--background);
+}

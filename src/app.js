@@ -1,4 +1,4 @@
-import { LitElement, html } from "https://cdn.jsdelivr.net/gh/lit/dist@3/core/lit-core.min.js";
+import { LitElement, html } from "lit";
 import "./components/products/product-list.js";
 import "./components/cart/shopping-cart.js";
 import "./components/header/site-header.js";
@@ -55,11 +55,11 @@ class StoreApp extends LitElement {
     displayActivePage() {
         switch (this.currentRoute.name) {
             case "blog":
-                return html`<blog-page></blog-page>`;
+                return html`<blog-page .currentEntry="${this.currentRoute.params.slug}" .currentTags="${this.currentRoute.query.tags}" .currentSort="${this.currentRoute.query.sort}"></blog-page>`;
             case "shop":
-                return html`<shop-page></shop-page>`;
+                return html`<shop-page .currentProduct="${this.currentRoute.params.slug}" .currentTags="${this.currentRoute.query.tags}" .currentSort="${this.currentRoute.query.sort}"></shop-page>`;
             case "zines":
-                return html`<zines-page></zines-page>`;
+                return html`<zines-page .currentZine="${this.currentRoute.params.slug}" .currentTags="${this.currentRoute.query.tags}" .currentSort="${this.currentRoute.query.sort}"></zines-page>`;
             case "FAQ":
                 return html`<faq-page></faq-page>`;
             case "about":
@@ -75,7 +75,7 @@ class StoreApp extends LitElement {
         return html` <div @page-navigation=${this.handlePageNavigation}>
             <site-header></site-header>
             ${this.displayActivePage()}
-            <shopping-cart @cart-state=${this.handleCartStateChange}></shopping-cart>
+            <!--<shopping-cart @cart-state=${this.handleCartStateChange}></shopping-cart>-->
             <site-footer></site-footer>
         </div>`;
     }

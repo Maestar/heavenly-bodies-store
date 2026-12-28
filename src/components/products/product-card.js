@@ -1,4 +1,4 @@
-import { LitElement, html } from "https://cdn.jsdelivr.net/gh/lit/dist@3/core/lit-core.min.js";
+import { LitElement, html } from "lit";
 
 export class ProductCard extends LitElement {
     static properties = {

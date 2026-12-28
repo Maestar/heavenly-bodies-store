@@ -1,4 +1,4 @@
-import { LitElement, html } from "https://cdn.jsdelivr.net/gh/lit/dist@3/core/lit-core.min.js";
+import { LitElement, html } from "lit";
 import { createCart, addCartLine, getCart, removeCartLine } from "../../services/shopify.js";
 import "./cart-item.js";
 

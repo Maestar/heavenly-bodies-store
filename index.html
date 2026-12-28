@@ -1,11 +1,19 @@
 <!doctype html>
-<!doctype html>
 <html lang="en">
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>Heavenly Bodies</title>
+        <script type="importmap">
+            {
+                "imports": {
+                    "lit": "https://cdn.jsdelivr.net/npm/lit@3/+esm",
+                    "markdown-it": "https://cdn.jsdelivr.net/npm/markdown-it@14/+esm"
+                }
+            }
+        </script>
         <script type="module" src="./src/app.js"></script>
+        <link rel="stylesheet" href="./styles/theme.css" />
     </head>
     <body>
         <store-app></store-app>

@@ -1,5 +1,9 @@
-import { LitElement, html } from "https://cdn.jsdelivr.net/gh/lit/dist@3/core/lit-core.min.js";
+import { LitElement, html } from "lit";
 
-export class ShopPage extends LitElement {}
+export class ShopPage extends LitElement {
+    render() {
+        return html`shop page`;
+    }
+}
 
 customElements.define("shop-page", ShopPage);

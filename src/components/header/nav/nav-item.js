@@ -1,9 +1,36 @@
-import { LitElement, html } from "https://cdn.jsdelivr.net/gh/lit/dist@3/core/lit-core.min.js";
+import { LitElement, html, css } from "lit";
 import { requestNavigation } from "../../../services/router.js";
+
 export class NavItem extends LitElement {
+    static styles = css`
+        div {
+            text-align: center;
+            background-color: var(--nav-item-background, var(--primary));
+            color: var(--text);
+            padding: 1rem;
+            margin: 3px;
+            outline: 2px solid transparent;
+            border-radius: 4px;
+
+            &:hover {
+                background-color: var(--background);
+                outline: 2px solid var(--text);
+            }
+        }
+
+        a {
+            color: var(--text);
+            text-decoration: none;
+
+            &:visited {
+                text-decoration: none;
+            }
+        }
+    `;
     static properties = {
         link: { type: String },
-        title: { type: String }
+        title: { type: String },
+        color: { type: String }
     };
 
     _handleNavigation(event) {
@@ -15,7 +42,7 @@ export class NavItem extends LitElement {
     }
 
     render() {
-        return html`<div><a @click="${this._handleNavigation}" href="${this.link}">${this.title}</a></div>`;
+        return html`<a @click="${this._handleNavigation}" href="${this.link}"><div>${this.title}</div></a>`;
     }
 }
 

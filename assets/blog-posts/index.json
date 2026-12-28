@@ -1,0 +1,29 @@
+[
+    {
+        "slug": "this-is-a-test",
+        "title": "This is a Test",
+        "blurb": "This is a test of the blogging system, do not be alarmed this is merely a test.",
+        "headerImg": "/blogPosts/posts/images/this-is-a-test.png",
+        "tags": ["news", "code"],
+        "date": "2026-12-28",
+        "author": "Nachte"
+    },
+    {
+        "slug": "this-is-a-test2",
+        "title": "This is a Test 2",
+        "blurb": "This is a test of the blogging system, do not be alarmed this is merely a test.",
+        "headerImg": "/blogPosts/posts/images/this-is-a-test.png",
+        "tags": ["news", "code"],
+        "date": "2026-12-28",
+        "author": "Puck"
+    },
+    {
+        "slug": "this-is-a-test3",
+        "title": "This is a Test 3",
+        "blurb": "This is a test of the blogging system, do not be alarmed this is merely a test.",
+        "headerImg": "/blogPosts/posts/images/this-is-a-test.png",
+        "tags": ["news", "code"],
+        "date": "2026-12-10",
+        "author": "Puck"
+    }
+]
