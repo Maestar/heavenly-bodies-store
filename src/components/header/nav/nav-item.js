@@ -7,6 +7,7 @@ export class NavItem extends LitElement {
             text-align: center;
             background-color: var(--nav-item-background, var(--primary));
             color: var(--text);
+            font-weight: bolder;
             padding: 1rem;
             margin: 3px;
             outline: 2px solid transparent;

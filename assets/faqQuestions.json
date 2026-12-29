@@ -1,0 +1,34 @@
+{
+    "shop": [
+        {
+            "question": "",
+            "answer": ""
+        }
+    ],
+    "zines": [
+        {
+            "question": "How long does shipping take?",
+            "answer": "Shipping times vary depending on your location. We do our best to send out zines weekly, but we are using USPS first-class mail to keep costs as low as possible."
+        },
+        {
+            "question": "Do you ship internationally?",
+            "answer": "At this time we do, but please be aware of longer wait times and potential customs issues."
+        },
+        {
+            "question": "Can I request multiple zines?",
+            "answer": "You may request one copy of any of our zines. If you need or want multiple copies of one specific zine, please email us from our contact information below to discuss."
+        },
+        {
+            "question": "If I request multiple different zines, how will they arrive?",
+            "answer": "Each zine will be shipped individually, this is because of USPS mail restrictions and cost. Once packages become larger than a single envelope our costs for this free zine increase dramatically."
+        },
+        {
+            "question": "Can I request tracking?",
+            "answer": "At this time, no. Tracking incurs a significant cost and we are not ready to support or handle that for such a smalltime hobby of ours."
+        },
+        {
+            "question": "What happens if I don't get my zine?",
+            "answer": "First, please allow up to 2-3 weeks for your zine to arrive, this is USPS first class mail. If your zine does not arrive after that period, feel free to contact us and we can work to dispatch you a one time resend!"
+        }
+    ]
+}

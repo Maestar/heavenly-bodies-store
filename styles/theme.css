@@ -1,8 +1,10 @@
-@import url("https://fonts.googleapis.com/css?family=Amarante:700|Fredoka:400");
+@import url("https://fonts.googleapis.com/css?family=Amarante:400|Fredoka:400");
 
 :root {
-    --text: #d6e4ba;
-    --background: #2d2233;
+    /*--text: #d6e4ba; */
+    /*--background: #2d2233; */
+    --background: black;
+    --text: white;
     --primary: #273f70;
     --secondary: #c78a21;
     --accent: #b62909;
