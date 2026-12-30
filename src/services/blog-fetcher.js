@@ -41,4 +41,24 @@ export class BlogFetcher {
                 return posts;
         }
     }
+
+    getBlogTags(posts) {
+        let tagSet = new Set();
+        let tagOptions = [];
+
+        for (const post of posts) {
+            for (const tag of post.tags) {
+                tagSet.add(tag);
+            }
+        }
+
+        for (const tag of tagSet) {
+            tagOptions.push({
+                title: tag,
+                value: tag
+            });
+        }
+
+        return tagOptions;
+    }
 }

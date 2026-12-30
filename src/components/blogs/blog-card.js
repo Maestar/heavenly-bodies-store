@@ -8,7 +8,7 @@ export class BlogCard extends LitElement {
             flex-direction: column;
             padding: 0.5rem;
             padding-bottom: 0;
-            margin: 1rem 0;
+            margin-bottom: 1rem;
             border-radius: 4px;
             h2 {
                 font-family: var(--headingFont);
