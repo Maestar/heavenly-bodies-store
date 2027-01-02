@@ -2,11 +2,11 @@ export class router {
     constructor() {
         this.routes = [
             { pattern: new URLPattern({ pathname: "/" }), callback: (match, url) => ({ name: "home", params: {}, query: {} }) },
-            { pattern: new URLPattern({ pathname: "/blog/:slug?" }), callback: (match, url) => ({ name: "blog", params: { slug: match.pathname.groups.slug }, query: { tags: url.searchParams.get("tags"), sort: url.searchParams.get("sort") } }) },
-            { pattern: new URLPattern({ pathname: "/shop/:slug?" }), callback: (match, url) => ({ name: "shop", params: { slug: match.pathname.groups.slug }, query: { tags: url.searchParams.get("tags"), sort: url.searchParams.get("sort") } }) },
+            { pattern: new URLPattern({ pathname: "/blog/:slug?" }), callback: (match, url) => ({ name: "blog", params: { slug: match.pathname.groups.slug }, query: { tags: url.searchParams.getAll("tag"), sort: url.searchParams.getAll("sort"), creator: url.searchParams.getAll("creator") } }) },
+            { pattern: new URLPattern({ pathname: "/shop/:slug?" }), callback: (match, url) => ({ name: "shop", params: { slug: match.pathname.groups.slug }, query: { tags: url.searchParams.getAll("tag"), sort: url.searchParams.getAll("sort"), creator: url.searchParams.getAll("creator") } }) },
             { pattern: new URLPattern({ pathname: "/about" }), callback: (match, url) => ({ name: "about", params: {}, query: {} }) },
             { pattern: new URLPattern({ pathname: "/FAQ" }), callback: (match, url) => ({ name: "FAQ", params: {}, query: {} }) },
-            { pattern: new URLPattern({ pathname: "/zines/:slug?" }), callback: (match, url) => ({ name: "zines", params: { slug: match.pathname.groups.slug }, query: { tags: url.searchParams.get("tags"), sort: url.searchParams.get("sort") } }) }
+            { pattern: new URLPattern({ pathname: "/zines/:slug?" }), callback: (match, url) => ({ name: "zines", params: { slug: match.pathname.groups.slug }, query: { tags: url.searchParams.getAll("tag"), sort: url.searchParams.getAll("sort"), creator: url.searchParams.getAll("creator") } }) }
         ];
 
         this.listeners = new Set();
@@ -62,6 +62,7 @@ export class router {
 }
 
 export function requestNavigation(element, uri) {
+    //note to self: you pass 'this' for element.
     element.dispatchEvent(
         new CustomEvent("page-navigation", {
             detail: { page: uri },
@@ -69,4 +70,11 @@ export function requestNavigation(element, uri) {
             composed: true
         })
     );
+}
+
+export function buildURI(filterParams) {
+    let uri = ``;
+    //todo: needs to take params and current url and build it wholisticaly, adding on or changing correctly
+    //also we probably need filter params to contain what kind of filter it is.
+    return uri;
 }

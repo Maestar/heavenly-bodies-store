@@ -39,8 +39,9 @@ export class FilterPill extends LitElement {
         icon: { type: String },
         multiPick: { type: Boolean },
         options: { type: Array },
-        urlKey: { type: String },
-        popupRendered: { type: Boolean }
+        uriKey: { type: String },
+        popupRendered: { type: Boolean },
+        selectedValues: { type: Array }
     };
 
     iconMap = {
@@ -63,8 +64,6 @@ export class FilterPill extends LitElement {
         </svg>`
     };
 
-    currentFilterState = [];
-
     constructor() {
         super();
         this.title = "default";
@@ -76,47 +75,31 @@ export class FilterPill extends LitElement {
                 value: "default"
             }
         ];
-        this.urlKey = "tags";
+        this.uriKey = "tags";
         this.popupRendered = false;
-    }
-
-    connectedCallback() {
-        super.connectedCallback();
-        this._initializeFilters();
-    }
-
-    _initializeFilters() {
-        for (const option in this.options) {
-            this.currentFilterState.push({
-                value: option.value,
-                checked: false
-            });
-        }
+        this.selectedValues = [];
     }
 
     _togglePopup() {
         this.popupRendered = !this.popupRendered;
-        //TODO: if popupRendered === true -> get all inputs and remap their state from currentFilterState
     }
 
     _onChange(event) {
-        if (!this.multiPick) {
-            this.currentFilterState.map((option) => (option.checked = false));
-        }
-        this.currentFilterState.find((option) => option.value === event.target.id).checked = event.target.checked;
-        this._emitFilters();
+        const filters = [...this.renderRoot.querySelectorAll("input:checked")].map((input) => input.value);
+        this._emitFilters(filters);
     }
 
-    _emitFilters() {
+    _emitFilters(filters) {
         const currentFilters = {
-            urlKey: this.urlKey,
-            filters: []
+            uriKey: this.uriKey,
+            filters: filters
         };
 
-        currentFilters.filters = this.currentFilterState.filter((option) => option.checked === true);
         this.dispatchEvent(
             new CustomEvent("current-filters-changed", {
-                detail: { currentFilters: currentFilters }
+                detail: {
+                    currentFilters: currentFilters
+                }
             })
         );
     }
@@ -130,7 +113,7 @@ export class FilterPill extends LitElement {
                       <fieldset>
                           ${this.options.map((option) => {
                               return html` <div>
-                                  <input type="${this.multiPick ? "checkbox" : "radio"}" id="${option.value}" name="${this.multiPick ? option.value : "filters"}" @change=${this._onChange} />
+                                  <input type="${this.multiPick ? "checkbox" : "radio"}" id="${option.value}" name="${this.multiPick ? option.value : "filters"}" .checked=${this.selectedValues.includes(option.value)} @change=${this._onChange} />
                                   <label for="${option.value}">${option.title}</label>
                               </div>`;
                           })}

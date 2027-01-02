@@ -31,15 +31,23 @@ export class BlogFetcher {
         //TODO LATER
     }
 
-    sortPostsByType(sortType = "", posts = []) {
-        switch (sortType) {
-            case "dateNewest":
-                return posts.sort((a, b) => b.date.getTime() - a.date.getTime());
-            case "dateOldest":
-                return posts.sort((a, b) => a.date.getTime() - b.date.getTime());
-            default:
-                return posts;
+    sortPostsByType(sortType = [], posts = []) {
+        //TODO deal with this later, bulkified to keep functioning, but doesn't sort correctly.
+        //TODO  we'll have sort types later: date, price, we'll need to sort by combinations of them correctly.
+        for (const sort of sortType) {
+            switch (sort) {
+                case "dateNewest":
+                    posts.sort((a, b) => b.date.getTime() - a.date.getTime());
+                    break;
+                case "dateOldest":
+                    posts.sort((a, b) => a.date.getTime() - b.date.getTime());
+                    break;
+                default:
+                    break;
+            }
         }
+
+        return posts;
     }
 
     getBlogTags(posts) {

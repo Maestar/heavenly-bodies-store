@@ -2,6 +2,7 @@ import { LitElement, html, css } from "lit";
 import { BlogFetcher } from "../services/blog-fetcher.js";
 import "../components/blogs/blog-card.js";
 import "../components/global/filter-pill.js";
+import { requestNavigation, buildURI } from "../services/router.js";
 
 export class BlogPage extends LitElement {
     static styles = css`
@@ -26,19 +27,21 @@ export class BlogPage extends LitElement {
     `;
     static properties = {
         currentEntry: { type: String },
-        currentTags: { type: String },
-        currentSort: { type: String },
         posts: { type: Array },
-        tagOptions: { type: Array }
+        tagOptions: { type: Array },
+        currentFilters: { type: Object }
     };
 
     constructor() {
         super();
         this.currentEntry = "";
-        this.currentTags = "";
-        this.currentSort = "dateNewest";
         this.posts = [];
         this.tagOptions = [];
+        this.currentFilters = {
+            tags: [],
+            sort: [],
+            creator: []
+        };
         this.BlogFetcher = new BlogFetcher();
     }
 
@@ -59,7 +62,9 @@ export class BlogPage extends LitElement {
 
     async _loadPosts() {
         const allPosts = await this.BlogFetcher.fetchPosts();
-        this.posts = this.BlogFetcher.sortPostsByType(this.currentSort, allPosts);
+        //todo: need to also filter the posts by tags and creator. NOTE if creator is empty array we show all works by all creators
+        this.posts = this.BlogFetcher.sortPostsByType(this.currentFilters.sort, allPosts);
+
         this._loadTags();
     }
 
@@ -67,13 +72,19 @@ export class BlogPage extends LitElement {
         this.tagOptions = this.BlogFetcher.getBlogTags(this.posts);
     }
 
+    _handleUrlUpdate(event) {
+        this.currentFilters[event.detail.currentFilters.uriKey] = event.detail.currentFilters.filters;
+        const newUri = buildURI(this.currentFilters);
+        requestNavigation(this, newUri);
+    }
+
     render() {
         return html`
             <div class="blog-container">
                 <div class="filters-bar">
-                    <filter-pill .options=${this.tagOptions} .icon=${"tags"} .title=${"Tags"} .multiPick=${true} .urlKey=${"tags"}></filter-pill>
-                    <filter-pill .options=${this.sortOptions} .icon=${"sort"} .title=${"Sort"} .multiPick=${false} .urlKey=${"sort"}></filter-pill>
-                    <filter-pill .options=${this.authorOptions} .icon=${"creator"} .title=${"Author"} .multiPick=${false} .urlKey=${"creator"}></filter-pill>
+                    <filter-pill @current-filters-changed=${this._handleUrlUpdate} .selectedValues=${this.currentFilters.tags} .options=${this.tagOptions} .icon=${"tags"} .title=${"Tags"} .multiPick=${true} .uriKey=${"tags"}></filter-pill>
+                    <filter-pill @current-filters-changed=${this._handleUrlUpdate} .selectedValues=${this.currentFilters.sort} .options=${this.sortOptions} .icon=${"sort"} .title=${"Sort"} .multiPick=${false} .uriKey=${"sort"}></filter-pill>
+                    <filter-pill @current-filters-changed=${this._handleUrlUpdate} .selectedValues=${this.currentFilters.creator} .options=${this.authorOptions} .icon=${"creator"} .title=${"Author"} .multiPick=${true} .uriKey=${"creator"}></filter-pill>
                 </div>
                     <div class="blog-cards-container">
                         ${this.posts.map((post) => {

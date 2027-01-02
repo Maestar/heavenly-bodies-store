@@ -55,7 +55,7 @@ class StoreApp extends LitElement {
     displayActivePage() {
         switch (this.currentRoute.name) {
             case "blog":
-                return html`<blog-page .currentEntry="${this.currentRoute.params.slug}" .currentTags="${this.currentRoute.query.tags}" .currentSort="${this.currentRoute.query.sort}"></blog-page>`;
+                return html`<blog-page .currentEntry="${this.currentRoute.params.slug}" .currentFilters=${{ tags: this.currentRoute.query.tags, sort: this.currentRoute.query.sort.length === 0 ? ["dateNewest"] : this.currentRoute.query.sort, creator: this.currentRoute.query.creator }}></blog-page>`;
             case "shop":
                 return html`<shop-page .currentProduct="${this.currentRoute.params.slug}" .currentTags="${this.currentRoute.query.tags}" .currentSort="${this.currentRoute.query.sort}"></shop-page>`;
             case "zines":
